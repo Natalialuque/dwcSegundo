@@ -150,9 +150,11 @@ function crearNodo(tipo, texto, id, styles, props) {
 
 
 ////////////////////////////////////////////////////////////////////
-//MEZCLA DE LAS DOS 
+//MEZCLA DE LAS DOS  definitiva creo
 
-function crearElemento(tipo,texto = "",id = "",name = "") {
+
+
+function createElemento(tipo,texto = "",id = "",name = "") {
 
     if (!tipo || typeof tipo !== "string") {
         return null;
