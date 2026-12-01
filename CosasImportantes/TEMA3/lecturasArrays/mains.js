@@ -62,6 +62,60 @@ for(let fila of matriz){
 }
 
 console.log("**-*-*-*-*-*-*-*-*-*-*-*--*-*-*-*-*")
+//array de objetos cargados de muchas cosas 
+let informacion =[ {
+    nombre :"Nataia",
+    edad : 20, 
+    telefono : "50540622",
+    notas :[4,5,6]
+},
+{
+    nombre :"Rocio",
+    edad : 50, 
+    telefono : "582963147",
+    notas :[8,2,10]
+}];
+
+//acceder a infromacion general de un alumno 
+console.log(informacion[0]);
+//para acceder a informacion concreta de un alumno 
+console.log(informacion[0].nombre);
+//y si queremos entrar dentro del array array 
+console.log(informacion[0].notas[1]);
+
+
+//todo el array
+for (let infor of informacion){
+    console.log(infor.nombre)
+
+}
+
+//recorrer las notas es un bucle anidado al ser dos arrays 
+for(let persona of informacion){
+
+    console.log("Nombre: " + persona.nombre);
+
+    for(let nota of persona.notas){
+        console.log(nota);
+    }
+}
+
+//EJEMPLO --> Sacar media de cada alumno 
+for(let persona of informacion){
+
+    let suma = 0;
+
+    for(let nota of persona.notas){
+        suma += nota;
+    }
+
+    let media = suma / persona.notas.length;
+
+    console.log(persona.nombre + ": " + media);
+}
+
+console.log("**-*-*-*-*-*-*-*-*-*-*-*--*-*-*-*-*")
+
 //TRES FORMAS DE RECORRER ARRAYS 
 // for clásico
 for(let i = 0; i < array.length; i++){ }
