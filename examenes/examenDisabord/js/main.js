@@ -189,6 +189,34 @@ document.body.appendChild(aside);
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 /**
+ * boton reseteo 
+ */
+botonReseteo.addEventListener("click",reseto);
+
+function reseto(){
+
+        document.body.style.backgroundColor = "white";
+            fieldset1.style.backgroundColor="white";
+            document.body.style.color = "black";
+            fieldset1.style.color="black";
+
+            document.querySelectorAll("fieldset").forEach((fs) => {
+              fs.style.backgroundColor = "white";
+              fs.style.color = "black";
+            });
+
+            document.querySelectorAll("label").forEach((lb)=>{
+                 lb.style.backgroundColor = "white";
+                lb.style.color = "black";
+            });
+
+            //y el range 
+            range.value = 16;    // valor por defecto
+
+
+}
+
+/**
  * PARA EL TEMA DEL CONTRASTE
  */
 let temaActual = "claro";
