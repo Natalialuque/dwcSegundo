@@ -81,8 +81,15 @@ document.body.appendChild(div);
  * @param {*} name 
  * @returns 
  */
-function createElemento(tipo,texto = "",id = "",name = "",type = "") {
-
+/**
+ * FUNCION CREACION DE NODOS
+ * @param {*} tipo 
+ * @param {*} texto 
+ * @param {*} id 
+ * @param {*} name 
+ * @returns 
+ */
+function createElemento(tipo,texto = "",id = "",name = "",type = "",clase = "",textoLabel = "") {
     if (!tipo || typeof tipo !== "string") {
         return null;
     }
@@ -105,5 +112,49 @@ function createElemento(tipo,texto = "",id = "",name = "",type = "") {
         nodo.type = type;
     }
 
+    if (clase !== "") {
+        nodo.className = clase;
+    }
+
+    // Si es un checkbox o radio y tiene texto
+    if ((type === "checkbox" || type === "radio") && textoLabel !== "") {
+
+        let contenedor = document.createElement("div");
+
+        let label = document.createElement("label");
+        label.htmlFor = id;
+        label.textContent = textoLabel;
+
+        contenedor.appendChild(nodo);
+        contenedor.appendChild(label);
+
+        return contenedor;
+    }
+
     return nodo;
+}
+
+
+/**
+ * RECORRER CHECK BOX
+ */
+let checks = document.querySelectorAll('input[type="checkbox"]');
+let checks2 = document.getElementsByName("tipoComida"); //porque tenga 
+
+for(let i = 0; i < checks.length; i++){
+
+    if(checks[i].checked){
+        console.log(checks[i].id);
+    }
+
+}
+
+let radio = document.querySelectorAll('input[type="radio"]');
+
+for(let i = 0; i < radio.length; i++){
+
+    if(radio[i].checked){
+        console.log(radio[i].id);
+    }
+
 }
